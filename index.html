@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d0221">
-<meta name="description" content="NEON SURVIVORS — киберпанк-рогалик в браузере. Выживи в неоновой сетке, дойди до волны 30 и уничтожь Архитектора Сети.">
+<meta name="description" content="NEON SURVIVORS — киберпанк-рогалик в браузере. Дойди до волны 30 и уничтожь Архитектора Сети.">
 <title>NEON SURVIVORS // CYBERPUNK</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2 5 13h5l-2 9 8-11h-5z' fill='%2305d9e8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/orbitron@latest/latin-700-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/orbitron@latest/latin-900-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/share-tech-mono@latest/latin-400-normal.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css" onerror="this.onerror=null;this.href='css/style.css';">
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -19,7 +19,7 @@
 <div id="vignette"></div>
 <div id="hitstop"></div>
 
-<!-- ===== HUD ===== -->
+<!-- ================= HUD ================= -->
 <div id="topbar">
   <div id="ui">
     <div class="ui-stats">
@@ -29,8 +29,8 @@
       <div class="bar xp"><div class="fill" id="xpfill" style="width:0%"></div></div>
     </div>
     <div class="ui-sys">
-      <button id="muteBtn" class="icon-btn" aria-label="Звук (M)"></button>
-      <button id="pauseBtn" class="icon-btn" data-tip="Пауза (ESC)" aria-label="Пауза"><span class="pause-glyph"></span></button>
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="Звук (M)"></button>
+      <button id="pauseBtn" class="icon-btn" type="button" data-tip="Пауза (ESC)" aria-label="Пауза"><span class="pause-glyph"></span></button>
     </div>
   </div>
   <div id="hudRight">
@@ -56,69 +56,67 @@
   <div class="bar"><div class="fill" id="bossfill" style="width:100%"></div></div>
 </div>
 <div id="combo"><div class="mult" id="comboMult">x2</div><div class="label">COMBO</div></div>
-
-<!-- ===== ЕДИНОЕ УВЕДОМЛЕНИЕ ===== -->
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- ===== МЕНЮ ===== -->
+<!-- ================= МЕНЮ ================= -->
 <div class="overlay" id="menu">
   <h1 class="glitch" data-text="NEON SURVIVORS">NEON SURVIVORS</h1>
   <h2>// ВЫЖИВИ В НЕОНОВОЙ СЕТКЕ //</h2>
   <p>Убивай врагов • Собирай опыт • Прокачивай оружие</p>
   <p class="objective">ЦЕЛЬ: ВОЛНА 30 • УНИЧТОЖЬ АРХИТЕКТОРА СЕТИ</p>
   <div class="menu-buttons">
-    <button class="btn" id="startBtn">НАЧАТЬ</button>
-    <button class="btn btn-small btn-purple" id="dailyBtn">ЕЖЕДНЕВНОЕ</button>
-    <button class="btn btn-small" id="mktBtn">РЫНОК</button>
-    <button class="btn btn-small" id="achBtn">ДОСТИЖЕНИЯ</button>
-    <button class="btn btn-small btn-dim" id="setBtn">НАСТРОЙКИ</button>
+    <button class="btn" id="startBtn" type="button">НАЧАТЬ</button>
+    <button class="btn btn-small btn-purple" id="dailyBtn" type="button">ЕЖЕДНЕВНОЕ</button>
+    <button class="btn btn-small" id="mktBtn" type="button">РЫНОК</button>
+    <button class="btn btn-small" id="achBtn" type="button">ДОСТИЖЕНИЯ</button>
+    <button class="btn btn-small btn-dim" id="setBtn" type="button">НАСТРОЙКИ</button>
   </div>
   <div class="credits" id="creditsMenu"></div>
   <div class="board" id="board"></div>
   <p class="controls" id="controlsText"></p>
 </div>
 
-<!-- ===== РЫНОК ===== -->
+<!-- ================= РЫНОК ================= -->
 <div class="overlay" id="market">
   <h2>ЧЁРНЫЙ РЫНОК</h2>
   <p>Перманентные импланты — работают во всех забегах навсегда</p>
   <div class="credits" id="mktCredits"></div>
   <div class="mkt-grid" id="mktGrid"></div>
-  <button class="btn btn-small btn-dim" id="mktBackBtn">НАЗАД</button>
+  <button class="btn btn-small btn-dim" id="mktBackBtn" type="button">НАЗАД</button>
 </div>
 
-<!-- ===== ВЫБОР ГЕРОЯ ===== -->
+<!-- ================= ВЫБОР ГЕРОЯ ================= -->
 <div class="overlay" id="charselect">
   <h2>ВЫБОР ГЕРОЯ</h2>
   <p>Каждый герой уникален — взломай их всех</p>
   <div class="char-grid" id="charGrid"></div>
-  <button class="btn btn-small btn-dim" id="backBtn">НАЗАД</button>
+  <button class="btn btn-small btn-dim" id="backBtn" type="button">НАЗАД</button>
 </div>
 
-<!-- ===== ДОСТИЖЕНИЯ ===== -->
+<!-- ================= ДОСТИЖЕНИЯ ================= -->
 <div class="overlay" id="achievements">
   <h2>ДОСТИЖЕНИЯ</h2>
   <p>Выполняй задачи — получай награды и открывай героев</p>
   <div class="ach-stats" id="achStats"></div>
   <div class="ach-grid" id="achGrid"></div>
-  <button class="btn btn-small btn-dim" id="achBackBtn">НАЗАД</button>
+  <button class="btn btn-small btn-dim" id="achBackBtn" type="button">НАЗАД</button>
 </div>
 
-<!-- ===== LEVEL UP ===== -->
+<!-- ================= LEVEL UP ================= -->
 <div class="overlay" id="levelup">
   <h1>LEVEL UP</h1>
   <h2>ВЫБЕРИ УЛУЧШЕНИЕ</h2>
   <div class="opts" id="options"></div>
 </div>
 
-<!-- ===== ИМПЛАНТЫ ===== -->
+<!-- ================= ИМПЛАНТЫ ================= -->
 <div class="overlay" id="perkmenu">
   <h2>ИМПЛАНТАЦИЯ</h2>
   <p>Вживи имплант (каждые 5 уровней)</p>
   <div class="opts" id="perkOptions"></div>
 </div>
 
-<!-- ===== ПАУЗА / НАСТРОЙКИ ===== -->
+<!-- ================= ПАУЗА / НАСТРОЙКИ ================= -->
 <div class="overlay" id="pausemenu">
   <h2 id="pauseTitle">ПАУЗА</h2>
   <div class="settings-box">
@@ -128,19 +126,19 @@
     <div class="set-row"><span>ГРОМКОСТЬ ЗВУКОВ</span><span class="set-ctl"><input type="range" id="sSfxVol" min="0" max="100" value="80"><span class="set-val" id="vSfxVol">80%</span></span></div>
     <div class="set-row"><span>ТРЯСКА ЭКРАНА</span><span class="set-ctl"><input type="checkbox" id="sShake" checked><span class="set-val" id="vShake">ВКЛ</span></span></div>
     <div class="set-row"><span>ЧАСТИЦЫ</span><span class="set-ctl"><select id="sPart"><option value="0.4">МИНИМУМ</option><option value="0.7">СРЕДНЕ</option><option value="1" selected>МАКСИМУМ</option></select></span></div>
-    <div class="set-row"><span>СБРОС ПРОГРЕССА</span><span class="set-ctl"><button class="btn btn-small btn-pink" id="wipeBtn">СТЕРЕТЬ</button></span></div>
+    <div class="set-row"><span>СБРОС ПРОГРЕССА</span><span class="set-ctl"><button class="btn btn-small btn-pink" id="wipeBtn" type="button">СТЕРЕТЬ</button></span></div>
   </div>
   <div class="menu-buttons">
-    <button class="btn" id="resumeBtn">ПРОДОЛЖИТЬ</button>
-    <button class="btn btn-pink" id="restartBtn">ЗАНОВО</button>
-    <button class="btn btn-dim" id="quitBtn">В МЕНЮ</button>
+    <button class="btn" id="resumeBtn" type="button">ПРОДОЛЖИТЬ</button>
+    <button class="btn btn-pink" id="restartBtn" type="button">ЗАНОВО</button>
+    <button class="btn btn-dim" id="quitBtn" type="button">В МЕНЮ</button>
   </div>
   <div id="settingsButtons" style="display:none">
-    <button class="btn btn-dim" id="settingsBackBtn">В МЕНЮ</button>
+    <button class="btn btn-dim" id="settingsBackBtn" type="button">В МЕНЮ</button>
   </div>
 </div>
 
-<!-- ===== GAME OVER ===== -->
+<!-- ================= GAME OVER ================= -->
 <div class="overlay" id="gameover">
   <h1>GAME OVER</h1>
   <div class="go-stats">
@@ -153,12 +151,12 @@
     <p>МАКС. КОМБО: x<span id="scombo">1</span></p>
   </div>
   <div class="menu-buttons">
-    <button class="btn btn-pink" id="retryBtn">ЗАНОВО</button>
-    <button class="btn btn-dim" id="menuBtn">В МЕНЮ</button>
+    <button class="btn btn-pink" id="retryBtn" type="button">ЗАНОВО</button>
+    <button class="btn btn-dim" id="menuBtn" type="button">В МЕНЮ</button>
   </div>
 </div>
 
-<!-- ===== ПОБЕДА ===== -->
+<!-- ================= ПОБЕДА ================= -->
 <div class="overlay" id="victory">
   <h2>ПРОТОКОЛ ВЫХОДА</h2>
   <h1 class="win-title">ВЫ ВЫШЛИ ИЗ СЕТИ</h1>
@@ -170,22 +168,22 @@
     <p>NG+ УРОВЕНЬ: <span id="vng">0</span></p>
   </div>
   <div class="menu-buttons">
-    <button class="btn btn-purple" id="ngBtn">NEW GAME+</button>
-    <button class="btn btn-dim" id="vmenuBtn">В МЕНЮ</button>
+    <button class="btn btn-purple" id="ngBtn" type="button">NEW GAME+</button>
+    <button class="btn btn-dim" id="vmenuBtn" type="button">В МЕНЮ</button>
   </div>
 </div>
 
-<!-- ===== ЕЖЕДНЕВНОЕ ===== -->
+<!-- ================= ЕЖЕДНЕВНОЕ ================= -->
 <div class="overlay" id="dailyintro">
   <h2>ЕЖЕДНЕВНОЕ ИСПЫТАНИЕ</h2>
   <div id="dailyInfo"></div>
   <div class="menu-buttons">
-    <button class="btn" id="dailyStartBtn">НАЧАТЬ</button>
-    <button class="btn btn-dim" id="dailyBackBtn">НАЗАД</button>
+    <button class="btn" id="dailyStartBtn" type="button">НАЧАТЬ</button>
+    <button class="btn btn-dim" id="dailyBackBtn" type="button">НАЗАД</button>
   </div>
 </div>
 
-<!-- ===== РАЗБОР ЗАБЕГА ===== -->
+<!-- ================= РАЗБОР ЗАБЕГА ================= -->
 <div id="runreport">
   <h1>РАЗБОР ЗАБЕГА</h1>
   <h2 id="rrSubtitle">ЗАБЕГ ЗАВЕРШЁН</h2>
@@ -211,19 +209,29 @@
     <div class="report-card wide"><h3>БИЛД</h3><div class="report-build" id="rrBuild"></div></div>
   </div>
   <div class="report-buttons">
-    <button class="btn btn-pink" id="rrRetryBtn">ЗАНОВО</button>
-    <button class="btn btn-dim" id="rrMenuBtn">В МЕНЮ</button>
+    <button class="btn btn-pink" id="rrRetryBtn" type="button">ЗАНОВО</button>
+    <button class="btn btn-dim" id="rrMenuBtn" type="button">В МЕНЮ</button>
   </div>
 </div>
 
-<!-- ===== CRASH ===== -->
+<!-- ================= CRASH ================= -->
 <div id="crashbox">
   <h2>СИСТЕМНЫЙ СБОЙ</h2>
   <p id="crashmsg"></p>
-  <button class="btn btn-pink" onclick="location.reload()">ПЕРЕЗАГРУЗИТЬ</button>
+  <button class="btn btn-pink" type="button" onclick="location.reload()">ПЕРЕЗАГРУЗИТЬ</button>
 </div>
 
 <noscript><div style="position:fixed;inset:0;background:#0d0221;color:#ff2a6d;display:flex;align-items:center;justify-content:center;font-family:monospace;z-index:999">Для игры нужен JavaScript</div></noscript>
-<script src="game.js"></script>
+
+<script src="game.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='js/game.js';document.body.appendChild(s);"></script>
+<script>
+setTimeout(function(){
+  if(!window.__NEON_BOOTED){
+    var b=document.getElementById('crashbox'),m=document.getElementById('crashmsg');
+    if(m)m.textContent='Не удалось загрузить game.js. Положи game.js и style.css рядом с index.html (или в папки js/ и css/) и обнови страницу через Ctrl+F5.';
+    if(b)b.classList.add('show');
+  }
+},4000);
+</script>
 </body>
 </html>
