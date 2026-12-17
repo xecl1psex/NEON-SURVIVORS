@@ -19,49 +19,46 @@
 <div id="vignette"></div>
 <div id="hitstop"></div>
 
-<!-- ===== HUD: ЛЕВАЯ ПАНЕЛЬ (статы + системные кнопки) ===== -->
-<div id="ui">
-  <div class="ui-stats">
-    <div class="stat-line"><span class="stat-tag">HP</span><span class="stat-num"><span id="hp">100</span><i>/</i><span id="mhp">100</span></span></div>
-    <div class="bar"><div class="fill" id="hpfill" style="width:100%"></div></div>
-    <div class="stat-line"><span class="stat-tag">LVL <b id="lvl">1</b></span><span class="stat-num dim">XP</span></div>
-    <div class="bar"><div class="fill" id="xpfill" style="width:0%"></div></div>
+<!-- ===== HUD ===== -->
+<div id="topbar">
+  <div id="ui">
+    <div class="ui-stats">
+      <div class="stat-line"><span class="stat-tag">HP</span><span class="stat-num"><span id="hp">100</span><i>/</i><span id="mhp">100</span></span></div>
+      <div class="bar"><div class="fill" id="hpfill" style="width:100%"></div></div>
+      <div class="stat-line"><span class="stat-tag">LVL <b id="lvl">1</b></span><span class="stat-num dim">XP</span></div>
+      <div class="bar xp"><div class="fill" id="xpfill" style="width:0%"></div></div>
+    </div>
+    <div class="ui-sys">
+      <button id="muteBtn" class="icon-btn" aria-label="Звук (M)"></button>
+      <button id="pauseBtn" class="icon-btn" data-tip="Пауза (ESC)" aria-label="Пауза"><span class="pause-glyph"></span></button>
+    </div>
   </div>
-  <div class="ui-sys">
-    <button id="muteBtn" class="icon-btn" aria-label="Звук (M)"></button>
-    <button id="pauseBtn" class="icon-btn" data-tip="Пауза (ESC)" aria-label="Пауза"><span class="pause-glyph"></span></button>
+  <div id="hudRight">
+    <div id="timer">00:00</div>
+    <div id="kills">KILLS <span id="killcount">0</span><span class="wv">В<span id="waveNum">1</span></span></div>
+    <div id="charname"></div>
+    <div id="biome"></div>
+    <div id="dmgbonus"></div>
+    <div id="combo-indicator">x<span id="comboMultSmall">1</span>
+      <div class="bar"><div class="fill" id="comboTimerFill" style="width:100%"></div></div>
+    </div>
+    <div id="perkHud"></div>
   </div>
-</div>
-
-<!-- ===== HUD: ПРАВЫЙ СТОЛБИК (только информация, ничего не перекрывает) ===== -->
-<div id="hudRight">
-  <div id="timer">00:00</div>
-  <div id="kills">KILLS <span id="killcount">0</span><span class="wv">ВОЛНА <span id="waveNum">1</span></span></div>
-  <div id="charname"></div>
-  <div id="biome"></div>
-  <div id="dmgbonus"></div>
-  <div id="combo-indicator">x<span id="comboMultSmall">1</span> COMBO
-    <div class="bar"><div class="fill" id="comboTimerFill" style="width:100%"></div></div>
-  </div>
-  <div id="perkHud"></div>
 </div>
 
 <div id="ngHud"></div>
 <div id="eventHud"></div>
 <div id="weapons"></div>
 <div id="abilities"></div>
-<button id="abilityBtn" aria-label="Способность (SPACE)"></button>
+<div id="tapHint">ТАП СПРАВА — СПОСОБНОСТЬ</div>
 <div id="bossbar">
   <div class="name" id="bossname"></div>
   <div class="bar"><div class="fill" id="bossfill" style="width:100%"></div></div>
 </div>
 <div id="combo"><div class="mult" id="comboMult">x2</div><div class="label">COMBO</div></div>
 
-<!-- ===== TOASTS ===== -->
-<div class="toast" id="unlocktoast"><div class="big" id="uticon"></div><div id="uttext"></div></div>
-<div class="toast" id="evotoast"><div class="big" id="etoicon"></div><div id="etotext"></div><div class="sub" id="etosub"></div></div>
-<div class="toast" id="achtoast"><div class="big" id="achticon"></div><div id="achttext"></div><div class="sub" id="achtsub"></div></div>
-<div class="toast" id="bonustoast"><div class="big" id="bticon"></div><div id="bttext"></div><div class="sub" id="btsub"></div></div>
+<!-- ===== ЕДИНОЕ УВЕДОМЛЕНИЕ ===== -->
+<div id="toast" role="status" aria-live="polite"></div>
 
 <!-- ===== МЕНЮ ===== -->
 <div class="overlay" id="menu">
@@ -131,6 +128,7 @@
     <div class="set-row"><span>ГРОМКОСТЬ ЗВУКОВ</span><span class="set-ctl"><input type="range" id="sSfxVol" min="0" max="100" value="80"><span class="set-val" id="vSfxVol">80%</span></span></div>
     <div class="set-row"><span>ТРЯСКА ЭКРАНА</span><span class="set-ctl"><input type="checkbox" id="sShake" checked><span class="set-val" id="vShake">ВКЛ</span></span></div>
     <div class="set-row"><span>ЧАСТИЦЫ</span><span class="set-ctl"><select id="sPart"><option value="0.4">МИНИМУМ</option><option value="0.7">СРЕДНЕ</option><option value="1" selected>МАКСИМУМ</option></select></span></div>
+    <div class="set-row"><span>СБРОС ПРОГРЕССА</span><span class="set-ctl"><button class="btn btn-small btn-pink" id="wipeBtn">СТЕРЕТЬ</button></span></div>
   </div>
   <div class="menu-buttons">
     <button class="btn" id="resumeBtn">ПРОДОЛЖИТЬ</button>
