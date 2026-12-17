@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/orbitron@latest/latin-700-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/orbitron@latest/latin-900-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/share-tech-mono@latest/latin-400-normal.css">
-<link rel="stylesheet" href="style.css" onerror="this.onerror=null;this.href='css/style.css';">
+<link rel="stylesheet" href="style.css?v=2" onerror="this.onerror=null;this.href='css/style.css?v=2';">
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -223,12 +223,12 @@
 
 <noscript><div style="position:fixed;inset:0;background:#0d0221;color:#ff2a6d;display:flex;align-items:center;justify-content:center;font-family:monospace;z-index:999">Для игры нужен JavaScript</div></noscript>
 
-<script src="game.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='js/game.js';document.body.appendChild(s);"></script>
+<script src="game.js?v=2" onerror="this.onerror=null;var s=document.createElement('script');s.src='js/game.js?v=2';document.body.appendChild(s);"></script>
 <script>
 setTimeout(function(){
   if(!window.__NEON_BOOTED){
     var b=document.getElementById('crashbox'),m=document.getElementById('crashmsg');
-    if(m)m.textContent='Не удалось загрузить game.js. Положи game.js и style.css рядом с index.html (или в папки js/ и css/) и обнови страницу через Ctrl+F5.';
+    if(m)m.textContent='Не удалось загрузить game.js. Проверь, что game.js и style.css лежат рядом с index.html, и обнови страницу через Ctrl+F5.';
     if(b)b.classList.add('show');
   }
 },4000);
