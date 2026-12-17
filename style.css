@@ -97,7 +97,7 @@ body.touch.ability-used #tapHint{display:none}
 #combo .label{font-family:'Orbitron',monospace;font-size:20px;color:#fff;text-shadow:0 0 12px #fff;margin-top:-12px;letter-spacing:6px}
 #combo.break .mult{color:var(--pink)!important;text-shadow:0 0 20px var(--pink),0 0 50px var(--pink)}
 #combo.break .label{color:var(--pink)}
-/* ===== ЕДИНОЕ УВЕДОМЛЕНИЕ ===== */
+/* ===== УВЕДОМЛЕНИЕ ===== */
 #toast{position:fixed;top:calc(14px + env(safe-area-inset-top));bottom:auto;left:50%;transform:translate(-50%,-8px);display:flex;align-items:center;gap:9px;width:max-content;max-width:min(560px,86vw);padding:8px 16px;background:rgba(13,2,33,.92);border:1px solid var(--tc,var(--yellow));color:var(--tc,var(--yellow));font-size:14px;letter-spacing:.5px;text-shadow:0 0 8px currentColor;box-shadow:0 0 18px rgba(1,1,43,.8),inset 0 0 14px rgba(255,255,255,.03);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:45;}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast .t-ic{display:flex;flex:none;align-items:center}
@@ -218,10 +218,10 @@ body.state-playing #resumeBtn,body.state-playing #restartBtn,body.state-playing 
 .go-stats{margin-top:10px;padding:16px 26px;background-color:rgba(13,2,33,.85);border:1px solid var(--line);min-width:320px;}
 .go-stats p{display:flex;justify-content:space-between;gap:24px;padding:3px 0;font-size:14px;letter-spacing:1px}
 .go-stats span{color:var(--yellow);text-shadow:0 0 8px rgba(255,211,25,.6);font-weight:bold}
-#crashbox{position:fixed;inset:0;z-index:99;background:rgba(1,1,43,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:var(--pink);font-family:'Orbitron',monospace;text-align:center;padding:20px}
+#crashbox{position:fixed;inset:0;z-index:99;background:rgba(1,1,43,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:var(--pink);font-family:'Orbitron',monospace;text-align:center;padding:20px}
 #crashbox.show{display:flex;}
 #crashbox h2{letter-spacing:4px;text-shadow:0 0 14px var(--pink)}
-#crashmsg{font-family:'Share Tech Mono',monospace;color:rgba(209,247,255,.7);max-width:600px;word-break:break-word}
+#crashmsg{font-family:'Share Tech Mono',monospace;color:rgba(209,247,255,.75);max-width:620px;word-break:break-word;line-height:1.6}
 #runreport{position:fixed;inset:0;z-index:95;background:rgba(1,1,43,.95);backdrop-filter:blur(6px);display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:30px 20px;overflow-y:auto;color:#d1f7ff;}
 #runreport.show{display:flex;}
 #runreport>*{flex-shrink:0}
@@ -241,9 +241,7 @@ body.state-playing #resumeBtn,body.state-playing #restartBtn,body.state-playing 
 .report-build .tag.evo{background:rgba(255,211,25,.15);border-color:var(--yellow);color:var(--yellow);}
 .report-build .tag.perk{background:rgba(185,103,255,.15);border-color:var(--purple);color:var(--purple);}
 .report-buttons{display:flex;gap:12px;margin-top:10px;}
-/* ============================================================
-   КОМПАКТНАЯ ПОЛОСА СВЕРХУ — узкие экраны (портрет телефонов)
-   ============================================================ */
+/* ===== КОМПАКТНАЯ ПОЛОСА: узкие экраны ===== */
 @media (max-width:760px){
 #topbar{position:fixed;top:0;left:0;right:0;bottom:auto;display:flex;align-items:center;gap:8px;padding:calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 4px calc(8px + env(safe-area-inset-left));background:linear-gradient(180deg,rgba(1,1,43,.88),rgba(1,1,43,.5) 70%,transparent);border-bottom:1px solid rgba(5,217,232,.18);z-index:12;pointer-events:none;}
 #ui{display:contents}
@@ -316,12 +314,9 @@ body.state-playing #resumeBtn,body.state-playing #restartBtn,body.state-playing 
 .wslot{width:27px;height:27px}.aslot{width:29px;height:29px}
 #toast{font-size:9px;max-width:88vw}
 }
-/* ============================================================
-   НИЗКИЙ ЭКРАН (ландшафт телефона / короткое окно) — та же полоса,
-   но горизонтальная. Все противоположные inset сброшены явно.
-   ============================================================ */
+/* ===== НИЗКИЙ ЭКРАН: ландшафт телефона / короткое окно ===== */
 @media (max-height:520px),(max-height:640px) and (orientation:landscape) and (pointer:coarse){
-#topbar{position:fixed;top:0;left:0;right:0;bottom:auto;display:flex;flex-direction:row;align-items:center;gap:10px;height:auto;padding:calc(3px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 3px calc(10px + env(safe-area-inset-left));background:linear-gradient(180deg,rgba(1,1,43,.9),rgba(1,1,43,.55) 70%,transparent);border-bottom:1px solid rgba(5,217,232,.2);z-index:12;pointer-events:none;}
+#topbar{position:fixed;top:0;left:0;right:0;bottom:auto;display:flex;flex-direction:row;align-items:center;gap:10px;padding:calc(3px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 3px calc(10px + env(safe-area-inset-left));background:linear-gradient(180deg,rgba(1,1,43,.9),rgba(1,1,43,.55) 70%,transparent);border-bottom:1px solid rgba(5,217,232,.2);z-index:12;pointer-events:none;}
 #ui{display:contents}
 .ui-stats{order:1;flex:1 1 auto;min-width:0;width:auto;display:flex;flex-direction:row;align-items:center;gap:8px;background:none;border:none;padding:0;box-shadow:none}
 .stat-line{flex:none;gap:5px;align-items:center}
@@ -341,7 +336,7 @@ body.state-playing #resumeBtn,body.state-playing #restartBtn,body.state-playing 
 #charname,#biome,#perkHud,#ngHud{display:none !important}
 #dmgbonus{font-size:9px;gap:4px}
 #dmgbonus svg{width:11px;height:11px}
-#combo-indicator{font-size:11px;display:none;align-items:center;gap:6px}
+#combo-indicator{font-size:11px;align-items:center;gap:6px}
 #combo-indicator .bar{width:44px;height:3px;margin-top:0}
 .ui-sys{order:3;flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:6px;pointer-events:auto}
 .icon-btn{width:26px;height:26px;background:rgba(5,217,232,.08)}
@@ -373,7 +368,7 @@ body.state-playing #resumeBtn,body.state-playing #restartBtn,body.state-playing 
 #combo{top:auto;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
 #combo .mult{font-size:30px;letter-spacing:2px}
 #combo .label{font-size:9px;margin-top:-5px;letter-spacing:3px}
-.overlay{padding:12px 10px;justify-content:flex-start;justify-content:safe center}
+.overlay{padding:12px 10px}
 .overlay h1{font-size:clamp(20px,4vw,30px);letter-spacing:3px;margin-bottom:6px;padding-bottom:6px}
 .overlay h2{font-size:12px;margin-bottom:8px;padding:2px 10px}
 .overlay p{font-size:11px;margin:2px 0}
