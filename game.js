@@ -79,6 +79,12 @@ function forNear(x,y,rad,fn){const x0=(x-rad)/CELL|0,x1=(x+rad)/CELL|0,y0=(y-rad
 for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++){const a=grid.get(gkey(cx,cy));if(a)for(let i=0;i<a.length;i++)fn(a[i]);}}
 function compact(arr,keep){let w=0;for(let i=0;i<arr.length;i++){const v=arr[i];if(keep(v))arr[w++]=v;}arr.length=w;}
 function angLerp(a,b,k){let d=b-a;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return a+d*k;}
+// ===== БАЛАНС: орб уровня = 20% опыта; враги усиливаются каждый 5-й волной =====
+const LVL_ORB_FRAC=0.2;
+function waveTier(w){return Math.floor(w/5);}
+function tierHp(w){return Math.pow(1.5,waveTier(w));}
+function tierDmg(w){return 1+waveTier(w)*.15;}
+function tierXp(w){return 1+waveTier(w)*.2;}
 let settings={music:true,musicVol:.6,sfxVol:.8,shake:true,particles:1},muted=false;
 const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 if(isTouch)document.body.classList.add('touch');
@@ -166,10 +172,10 @@ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(this.v(.018),t+d*.3);g
 const ACHIEVEMENTS=[
 {id:'kill100',name:'Первая кровь',icon:'drop',desc:'Убей 100 врагов за забег',target:100,type:'kills',reward:'Стартовый HP +10',apply:p=>{p.maxHp+=10;p.hp+=10;}},
 {id:'kill500',name:'Истребитель',icon:'skull',desc:'Убей 500 врагов за забег',target:500,type:'kills',reward:'+5% урон',apply:p=>{p.dmgMult*=1.05;}},
-{id:'kill1000',name:'Машина смерти',icon:'demon',desc:'Убей 1000 врагов за забег',target:1000,type:'kills',reward:'+10% скорострельность',apply:p=>{p.fireRateMult*=.9;}},
+{id:'kill1000',name:'Машина смерти',icon:'demon',desc:'Убей 1000 врагов за забег',target:1000,type:'kills',reward:'+10% скорострельность',apply:p=>{p.fireRateMult*=0.9;}},
 {id:'time5',name:'Выживший',icon:'clock',desc:'Продержись 5 минут',target:300,type:'time',reward:'Стартовый HP +20',apply:p=>{p.maxHp+=20;p.hp+=20;}},
 {id:'time10',name:'Ветеран',icon:'medal',desc:'Продержись 10 минут',target:600,type:'time',reward:'+10% урон',apply:p=>{p.dmgMult*=1.1;}},
-{id:'time15',name:'Легенда',icon:'crown',desc:'Продержись 15 минут',target:900,type:'time',reward:'+20% ко всему',apply:p=>{p.dmgMult*=1.2;p.speedMult*=1.2;p.fireRateMult*=.8;}},
+{id:'time15',name:'Легенда',icon:'crown',desc:'Продержись 15 минут',target:900,type:'time',reward:'+20% ко всему',apply:p=>{p.dmgMult*=1.2;p.speedMult*=1.2;p.fireRateMult*=0.8;}},
 {id:'lvl10',name:'Опытный',icon:'star',desc:'Достигни 10 уровня',target:10,type:'level',reward:'Стартовый уровень 2',apply:p=>{p.level=2;}},
 {id:'lvl20',name:'Мастер',icon:'star',desc:'Достигни 20 уровня',target:20,type:'level',reward:'+25 макс HP',apply:p=>{p.maxHp+=25;p.hp+=25;}},
 {id:'lvl30',name:'Грандмастер',icon:'star',desc:'Достигни 30 уровня',target:30,type:'level',reward:'+1 снаряд',apply:p=>{p.projectiles++;}},
@@ -243,7 +249,9 @@ const PASSIVES={
 might:{name:'Мощь',icon:'swordup',desc:'+15% урон',max:5},
 speed:{name:'Скорость',icon:'knock',desc:'+10% скорость',max:5},
 maxhp:{name:'Здоровье',icon:'heart',desc:'+20 макс HP',max:5},
-firerate:{name:'Скорострел',icon:'clock',desc:'-10% кулдаун',max:5},
+// СКОРОСТРЕЛ ОСЛАБЛЕН: было -10% кулдауна за уровень (итог -41%),
+// стало -4% за уровень (итог -18%) — прирост скорострельности уменьшен в 3 раза
+firerate:{name:'Скорострел',icon:'clock',desc:'-4% кулдаун',max:5},
 magnet:{name:'Магнит',icon:'magnet',desc:'+50% радиус',max:5},
 regen:{name:'Регенерация',icon:'star',desc:'+0.5 HP/сек',max:5},
 crit:{name:'Крит',icon:'precision',desc:'+5% крит шанс',max:5},
@@ -450,8 +458,9 @@ const e=Object.assign({x,y,type,hitFlash:0,frozen:0,poisoned:0,slowTimer:0,burn:
 face:Math.random()*TAU,auraHit:0,seed:Math.random()*100,fuse:0,dashT:1+Math.random(),dashing:0,dashA:0,aimLock:0,orbA:Math.random()*TAU,orbR:210,healT:0,blockT:0},over);
 e.maxHp=over.hp;return e;}
 function corpDrop(){const n=4+Math.floor(wave/3),sm=BIOMES[currentBiome].speedMult,s=1+wave*.12;
+const th=tierHp(wave),td=tierDmg(wave),tx=tierXp(wave);
 for(let i=0;i<n&&enemies.length<MAX_E;i++){const[x,y]=edgePos();
-enemies.push(baseEnemy(x,y,'elite',{r:16,hp:40*s,speed:(50+wave*3)*sm,dmg:12+wave*2,xp:10+(wave/2|0),color:'#ffd319',elite:true}));}
+enemies.push(baseEnemy(x,y,'elite',{r:16,hp:Math.round(40*s*th),speed:(50+wave*3)*sm,dmg:Math.round((12+wave*2)*td),xp:Math.max(1,Math.round((10+(wave/2|0))*tx)),color:'#ffd319',elite:true}));}
 bonusToast('bell','ДЕСАНТ КОРПОРАЦИИ','Элитный отряд','#ff2a6d',2);sfx('alarm');shake=15;}
 function gainLevels(){let g=0;while(player.xp>=player.xpNeeded&&g<50){player.xp-=player.xpNeeded;player.level++;
 player.xpNeeded=Math.floor(player.xpNeeded*1.35)+2;if(player.level%5===0)perkQueue++;levelQueue++;g++;}}
@@ -620,7 +629,9 @@ bomber:{r:15,hp:30*s,speed:74+w*3,dmg:16+w*3,xp:8+(w/2|0),color:'#ff9e00',bomber
 warden:{r:19,hp:78*s,speed:30+w*1.5,dmg:14+w*3,xp:12+(w/2|0),color:'#05d9e8',warden:true},
 leech:{r:12,hp:26*s,speed:56+w*2,dmg:5+w,xp:12+(w/2|0),color:'#76ff03',leech:true},
 dasher:{r:12,hp:28*s,speed:70+w*3,dmg:13+w*2,xp:9+(w/2|0),color:'#ff2a6d',dasher:true}};
-return T[type]||T.grunt;}
+const st=T[type]||T.grunt;
+st.hp=Math.round(st.hp*tierHp(w));st.dmg=Math.round(st.dmg*tierDmg(w));st.xp=Math.max(1,Math.round(st.xp*tierXp(w)));
+return st;}
 function pushEnemy(x,y,type,s,w,dm){
 const st=enemyStats(type,s,w);
 const e=baseEnemy(x,y,type,st);
@@ -823,8 +834,8 @@ const m=comboMult,xm=player.xpMult*xpMult();
 if(o.type==='xp'){player.xp+=o.val*m*xm;sfx('xp');}
 else if(o.type==='gold'){const g=Math.floor(o.val*5*m*xm);player.xp+=g;sfx('orb_gold');bonusToast('diamond','+'+g+' XP','ЗОЛОТОЙ ОРБ','#ffd319',1);burst('#ffd319',18,150);}
 else if(o.type==='hp'){const h=Math.floor(player.maxHp*.2);player.hp=Math.min(player.maxHp,player.hp+h);sfx('orb_hp');bonusToast('heart','+'+h+' HP','ОРБ ЗДОРОВЬЯ','#ff2a6d',1);burst('#ff2a6d',14,100);}
-else if(o.type==='lvl'){player.level++;player.xpNeeded=Math.floor(player.xpNeeded*1.35)+2;if(player.level%5===0)perkQueue++;levelQueue++;
-sfx('orb_lvl');pushToast(2,'star','УРОВЕНЬ +1','МГНОВЕННЫЙ LEVEL UP','#b967ff');burst('#b967ff',26,200);updateWeaponsUI();checkEvolutions();}
+else if(o.type==='lvl'){const g=Math.max(1,Math.round(player.xpNeeded*LVL_ORB_FRAC));player.xp+=g;
+sfx('orb_lvl');pushToast(2,'star','ОРБ УРОВНЯ','+'+g+' XP ('+Math.round(LVL_ORB_FRAC*100)+'% уровня)','#b967ff');burst('#b967ff',20,180);}
 else{dmgBonusTimer=30;sfx('orb_dmg');bonusToast('swordup','УРОН x2','30 секунд','#76ff03',1);$('dmgbonus').style.display='flex';burst('#76ff03',22,150);}}
 function damagePlayer(d){
 if(state!=='playing'||!player||player.invuln>0)return;
@@ -843,7 +854,7 @@ function applyPassive(k){const p=player;
 if(k==='might')p.dmgMult*=1.15;
 else if(k==='speed')p.speedMult*=1.1;
 else if(k==='maxhp'){p.maxHp+=20;p.hp=Math.min(p.maxHp,p.hp+20);}
-else if(k==='firerate')p.fireRateMult*=.9;
+else if(k==='firerate')p.fireRateMult*=.96;
 else if(k==='regen')p.regen+=.5;
 else if(k==='crit')p.critChance+=.05;
 else if(k==='armor')p.armor+=1;}
@@ -1015,9 +1026,9 @@ if(e.frozen>0)return;
 const sm=(e.slowTimer>0?.4:1)*(e.warden?.85:1);
 e.x+=Math.cos(want)*e.speed*sm*dt;e.y+=Math.sin(want)*e.speed*sm*dt;
 if(e.type==='shooter'){e.shootTimer-=dt;
-if(e.shootTimer<=0&&d2<160000){e.shootTimer=e.shootCd;
-if(eBullets.length<MAX_EB)eBullets.push({x:e.x,y:e.y,vx:Math.cos(want)*200,vy:Math.sin(want)*200,dmg:e.dmg*.5,life:2,r:5});
-muzzle(e.x+Math.cos(want)*12,e.y+Math.sin(want)*12,want,10,'#05d9e8');}}}
+if(e.shootTimer<=0&&d2<160000){e.shootTimer=e.shootCd;const q=want;
+if(eBullets.length<MAX_EB)eBullets.push({x:e.x,y:e.y,vx:Math.cos(q)*200,vy:Math.sin(q)*200,dmg:e.dmg*.5,life:2,r:5});
+muzzle(e.x+Math.cos(q)*12,e.y+Math.sin(q)*12,q,10,'#05d9e8');}}}
 function update(dt){
 if(!player)return;
 if(perkQueue>0){openPerkMenu();return;}
@@ -1438,7 +1449,6 @@ else if(o.type==='hp'){poly(4,s,Math.PI/4+t*.6);ctx.fillStyle=rgba(c,.25);ctx.fi
 else if(o.type==='dmg'){poly(3,s,t*1.5);ctx.fillStyle=rgba(c,.25);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.stroke();core(c,1.5);}
 else{poly(4,s,Math.PI/4);ctx.fillStyle=rgba(c,.3);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=1.4;ctx.stroke();core(c,1.3);}
 ctx.restore();}
-// ===== ИГРОК РИСУЕТСЯ ДО ВРАГОВ: всё, что касается тебя, видно поверх =====
 const px=player.x+player.kickX,py=player.y+player.kickY;
 const blink=player.invuln>0&&player.shieldTime<=0&&Math.floor(player.invuln*20)%2===0;
 if(!blink){
